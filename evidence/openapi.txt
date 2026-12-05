@@ -1,0 +1,11 @@
+已导出 6 个路径到 evidence\openapi.json：
+  POST               /api/v1/taxonomy/import/init
+  POST               /api/v1/taxonomy/proposals
+  POST               /api/v1/taxonomy/proposals/{proposal_id}/review
+  GET,POST           /api/v1/taxonomy/terms
+  DELETE,GET,PATCH   /api/v1/taxonomy/terms/{term_id}
+  GET                /healthz
+INFO taxonomy 数据库 clawhunt3280（连接串仅记录库名）
+INFO taxonomy 数据库 clawhunt3280（连接串仅记录库名）
+
+exit=0

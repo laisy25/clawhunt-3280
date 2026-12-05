@@ -1,0 +1,6 @@
+库中角色 7 个：knowledge_admin, member_manager, operator, opportunity_manager, ops_supervisor, staff, system_admin
+库中权限点 5 个：taxonomy.read, taxonomy.propose, taxonomy.review, taxonomy.write, taxonomy.import_init
+库中授权 14 条 / 目录期望 14 条
+OK 种子与代码目录一致，已导出 evidence\matrix-from-db.csv
+
+exit=0

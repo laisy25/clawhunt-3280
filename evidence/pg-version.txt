@@ -1,0 +1,6 @@
+$ python -c <select version()>
+PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit
+current_database: clawhunt3280
+server_encoding: UTF8
+
+exit=0

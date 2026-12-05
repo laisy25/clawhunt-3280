@@ -1,0 +1,8 @@
+PASS GET    /healthz                                     期望 200 实际 200 
+PASS GET    /api/v1/taxonomy/terms                       期望 200 实际 200 
+PASS POST   /api/v1/taxonomy/terms                       期望 403 实际 403 {"required_permission": "taxonomy.write", "role": "staff"}
+PASS POST   /api/v1/taxonomy/terms                       期望 403 实际 403 {"required_permission": "taxonomy.write", "role": "operator"}
+PASS POST   /api/v1/taxonomy/terms                       期望 201 实际 201 
+PASS POST   /api/v1/taxonomy/proposals                   期望 201 实际 201 
+PASS POST   /api/v1/taxonomy/import/init                 期望 200 实际 200 
+PASS GET    /api/v1/taxonomy/terms                       期望 401 实际 401 {"reason": "missing_token"}
