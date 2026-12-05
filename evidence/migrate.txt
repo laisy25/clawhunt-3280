@@ -1,7 +1,6 @@
 $ python -m alembic upgrade head
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
-INFO  [alembic.runtime.migration] Running upgrade  -> 0001_taxonomy_rbac, 字典与标签中心：权限底座 + 词条/提案/审计表，并种入 5 个权限点与 7 个角色的授权。
 exit=0
 
 $ python -m alembic downgrade base

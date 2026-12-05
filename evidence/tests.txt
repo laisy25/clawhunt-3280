@@ -21,4 +21,4 @@ tests\test_write_permission_403.py ............................          [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 121 passed, 1 warning in 16.30s =======================
+======================= 121 passed, 1 warning in 14.89s =======================
