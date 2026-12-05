@@ -28,13 +28,14 @@ def render_markdown() -> str:
     lines.append("")
     lines.append("## 一、权限点定义（5 个）")
     lines.append("")
-    lines.append("| 权限点 | 名称 | 说明 | 授予角色 |")
-    lines.append("| --- | --- | --- | --- |")
-    for permission in PERMISSIONS:
+    lines.append("| 编号 | 权限点 | 名称 | 说明 | 授予角色 |")
+    lines.append("| --- | --- | --- | --- | --- |")
+    for index, permission in enumerate(PERMISSIONS, start=1):
         roles = "、".join(f"{r.code}（{r.name}）" for r in ROLES
                          if r.code in permission.granted_roles)
         lines.append(
-            f"| `{permission.code}` | {permission.name} | {permission.description} | {roles} |"
+            f"| P{index} | `{permission.code}` | {permission.name} "
+            f"| {permission.description} | {roles} |"
         )
     lines.append("")
     lines.append("## 二、角色 × 权限点矩阵")
@@ -56,7 +57,29 @@ def render_markdown() -> str:
             f"| `{endpoint.permission}` | 403 `forbidden` |"
         )
     lines.append("")
-    lines.append("## 四、执行口径")
+    lines.append("## 四、接口 × 角色明细（7 × 8 = 56 格，单元格为实际返回状态码）")
+    lines.append("")
+    lines.append("| 接口（权限点） | " + " | ".join(r.code for r in ROLES) + " |")
+    lines.append("| --- | " + " | ".join("---" for _ in ROLES) + " |")
+    for endpoint in ENDPOINTS:
+        cells = []
+        for role in ROLES:
+            allowed = role.code in next(
+                p.granted_roles for p in PERMISSIONS if p.code == endpoint.permission
+            )
+            cells.append(str(endpoint.allow_status) if allowed else "403")
+        lines.append(
+            f"| `{endpoint.method} {endpoint.path}`（`{endpoint.permission}`） | "
+            + " | ".join(cells)
+            + " |"
+        )
+    lines.append("")
+    lines.append(
+        "56 格与 `tests/test_permission_matrix.py::test_role_endpoint_matrix` 的参数化用例"
+        "一一对应：有权限断言成功状态码，无权限断言 403 + `required_permission`。"
+    )
+    lines.append("")
+    lines.append("## 五、执行口径")
     lines.append("")
     lines.append(
         "1. 鉴权顺序：Bearer 令牌 → 身份（user_id/role/org_id）→ 角色权限点 → 资源；"

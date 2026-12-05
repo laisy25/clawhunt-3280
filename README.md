@@ -30,6 +30,10 @@ Alembic / PostgreSQL 16；权限点与授权落在 `iam_role`、`iam_permission_
 > 知识管理员**没有** `taxonomy.propose`：按本单口径，提议权只给运营/会员经理/商机经理，
 > 知识管理员走「审核 + 治理写入」，避免自己提自己审。`tests/test_proposal_review.py::
 > test_knowledge_admin_cannot_propose_but_can_review` 固化了这条边界。
+>
+> `docs/permission-matrix.md` 第一节按 P1–P5 编号列出每个权限点的授予角色，第四节按
+> 「8 接口 × 7 角色」列出 56 格明细（单元格为实际返回状态码），与
+> `tests/test_permission_matrix.py::test_role_endpoint_matrix` 的参数化用例一一对应。
 
 ## 二、目录结构
 
