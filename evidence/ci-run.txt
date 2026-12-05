@@ -1,0 +1,14 @@
+# GitHub Actions 运行记录
+
+工作流：`.github/workflows/ci.yml`（ubuntu-latest + postgres:16 service + Python 3.12），
+步骤：安装依赖 → 创建业务库 → `alembic upgrade head` → 生成权限矩阵 → 库/目录一致性校验
+→ `pytest`（121 passed）→ HTTP 冒烟。
+
+| 触发 | 结果 | 运行链接 |
+| --- | --- | --- |
+| PR #1 检查（head 708d8c7） | success | https://github.com/laisy25/clawhunt-3280/actions/runs/47516801778 |
+| 分支推送（head 708d8c7） | success | https://github.com/laisy25/clawhunt-3280/actions/runs/47516798106 |
+
+说明：首次运行（47516670527）在「运行迁移」步骤失败，原因是 CI 未先创建业务库
+`clawhunt3280`；补 `scripts/create_database.py` 并在迁移前执行后，后续两次运行均 success。
+本机同在 PostgreSQL 16.9 上跑过同一套命令（`evidence/tests.txt`、`evidence/migrate.txt`）。
