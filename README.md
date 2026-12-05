@@ -59,9 +59,7 @@ evidence/                                   测试、迁移、PG 版本、矩阵
 
 ```bash
 python -m pip install -r requirements.txt
-createdb -h 127.0.0.1 -p 5433 -U postgres clawhunt3280      # 或让测试夹具自动建库
-
-export DATABASE_URL="postgresql+psycopg://postgres@127.0.0.1:5433/clawhunt3280"
+python scripts/create_database.py                           # 建业务库（已存在则跳过）
 python -m alembic upgrade head
 python scripts/gen_matrix.py
 python -m pytest                      # 121 passed（测试库自动建库 + 迁移）
